@@ -142,7 +142,11 @@ function initReveals() {
 }
 
 
-initCarousel(document.querySelector('.carousel'));
-initResume(document.querySelector('.resume-toggle'));
-initProjects(document.querySelector('#project-list'), document.querySelector('.more-toggle'));
+// Wire up only the parts this page has
+const carousel = document.querySelector('.carousel');
+const resumeToggle = document.querySelector('.resume-toggle');
+const projectList = document.querySelector('#project-list');
+if (carousel) initCarousel(carousel);
+if (resumeToggle) initResume(resumeToggle);
+if (projectList) initProjects(projectList, document.querySelector('.more-toggle'));
 initReveals();

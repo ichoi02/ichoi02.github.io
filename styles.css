@@ -491,7 +491,9 @@ h2 {
 
 .projects {
   --peek: 96px;
-  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+  margin: 0 -22px;
 }
 
 .projects.is-collapsed {
@@ -501,17 +503,22 @@ h2 {
   mask-image: linear-gradient(to bottom, #000 calc(100% - var(--peek)), transparent);
 }
 
-.projects > li {
-  border-bottom: 1px solid var(--border);
-}
-
 .project {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
   gap: 32px;
   align-items: start;
-  padding: 28px 0;
+  padding: 22px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   text-decoration: none;
+  transition: border-color 150ms, background-color 150ms;
+}
+
+a.project:hover,
+a.project:focus-visible {
+  border-color: #D6D5D1;
+  background: var(--surface);
 }
 
 .project-media {
@@ -566,18 +573,6 @@ h2 {
 
 .project-body > h3:first-child {
   margin-top: 0;
-}
-
-a.project h3 {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-  transition: text-decoration-color 150ms;
-}
-
-a.project:hover h3 {
-  text-decoration-color: var(--ink);
 }
 
 .project-desc {
@@ -729,12 +724,13 @@ a.project:hover h3 {
 
   .projects {
     --peek: 110px;
+    margin: 0 -12px;
   }
 
   .project {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-    padding: 24px 0;
+    padding: 16px 12px;
   }
 
   .skills-row {
