@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musculoskeletal Simulation for Learning Exoskeleton Control · Itak Choi</title>
+  <meta name="description" content="Learning hip, knee, and ankle exoskeleton controllers in musculoskeletal simulation and deploying them on a real hip exoskeleton.">
+  <meta name="theme-color" content="#FBFBFA">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="site-nav">
+    <nav aria-label="Main">
+      <a href="../index.html#top">About</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main class="wrap article">
+    <a class="back-link" href="../index.html#projects">← All projects</a>
+
+    <header class="article-header">
+      <p class="project-meta"><span class="tag tag--blue">IEEE RA-L 2026</span></p>
+      <p class="project-status">First author, under review</p>
+      <h1>Musculoskeletal Simulation for Learning Exoskeleton Control</h1>
+      <p class="dek">A muscle-driven model learns to walk like a person in simulation, then learns how an exoskeleton should assist it.</p>
+      <div class="link-row">
+        <a class="button" href="https://ichoi02.github.io/Imitation-Exo/" target="_blank" rel="noopener">Project page <span aria-hidden="true">↗</span></a>
+        <a class="button button--ghost" href="https://arxiv.org/abs/2604.09431" target="_blank" rel="noopener">Paper on arXiv <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <dl class="facts">
+      <div>
+        <dt>My role</dt>
+        <dd>Co-first author. I developed the simulation framework, trained the imitation and assistance policies, and deployed the hip controller on the exoskeleton.</dd>
+      </div>
+      <div>
+        <dt>Team</dt>
+        <dd>Itak Choi, Ilseung Park, Eni Halilaj, Inseung Kang · MetaMobility Lab, CMU</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>Sep 2025 – Sep 2026</dd>
+      </div>
+      <div>
+        <dt>Skills</dt>
+        <dd>
+          <ul class="chip-list">
+            <li>Reinforcement learning</li>
+            <li>Musculoskeletal simulation</li>
+            <li>Policy distillation</li>
+            <li>Sim-to-real deployment</li>
+            <li>Human experiments</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure class="figure figure--hero">
+      <img src="../assets/projects/exo-sim.jpg" width="1000" height="640"
+           alt="Participant walking on an instrumented treadmill wearing a hip exoskeleton and a calorimetry mask, with each component labeled">
+      <figcaption>The hip exoskeleton used for hardware validation, with its embedded computer, battery, actuators, and IMU.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Introduction</h2>
+      <p>Exoskeletons can make walking easier for people with muscle weakness, but each new controller usually needs a large biomechanics dataset or hours of human-in-the-loop tuning. That cost keeps assistance out of reach for many clinical users, who cannot complete long experiments.</p>
+      <p>Our objective was to learn exoskeleton controllers entirely in simulation, for healthy gait and for gait with muscle weakness, and then run them on real hardware.</p>
+    </section>
+
+    <section>
+      <h2>Methods</h2>
+      <p>The framework starts from a musculoskeletal model that moves only through its 90 muscles. Reinforcement learning first trained a base policy to imitate motion-capture data of walking and running from 0.6 to 2.2 m/s, matching both joint angles and joint moments.</p>
+      <p>This base policy was then fine-tuned with assistive motors at the hip, knee, or ankle, under a higher metabolic-cost penalty, so that it learned assistance that saves energy. To model impaired gait, selected muscle groups were weakened during fine-tuning. Finally, a small temporal convolutional network learned to reproduce the hip controller from the exoskeleton's onboard sensors, so the controller could run on the device in real time.</p>
+      <figure class="figure">
+        <img src="../assets/portfolio/exo-sim/framework.webp" width="1600" height="575" loading="lazy"
+             alt="Framework diagram: reference motion trains a base policy, fine-tuning adds exoskeleton torques and muscle weakness, and a student network is distilled for hardware">
+        <figcaption>The three stages: (a) imitation of healthy gait, (b) fine-tuning with exoskeleton motors and optional muscle weakness, and (c) distillation of a student network for the hardware.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <ul class="stats">
+        <li><span class="stat-value">6.9%</span><span class="stat-label">lower net metabolic rate on the real hip exoskeleton, averaged over three healthy participants</span></li>
+        <li><span class="stat-value">3 joints</span><span class="stat-label">hip, knee, and ankle controllers learned with one framework</span></li>
+        <li><span class="stat-value">5 speeds</span><span class="stat-label">of walking and running, from 0.6 to 2.2 m/s</span></li>
+      </ul>
+      <p>In simulation, the base policy reproduced both the kinematics and the kinetics of the healthy reference gait. The fine-tuned controllers produced hip, knee, and ankle torque profiles whose timing aligned with profiles validated in human experiments.</p>
+      <p>For the models with muscle weakness, the learned assistance was asymmetric and specific to each deficit. It lowered metabolic cost and made the left and right joint angles more alike, although no assistance pattern was prescribed.</p>
+      <figure class="figure">
+        <img src="../assets/portfolio/exo-sim/weakness.webp" width="1400" height="1255" loading="lazy"
+             alt="Plots of assistance torque, left-right joint-angle error, and metabolic cost change for plantarflexor and hip flexor weakness">
+        <figcaption>Assistance learned for plantarflexor and hip flexor weakness: (a) torque on the affected and non-affected sides, (b) left-right joint-angle error with and without assistance, and (c) change in metabolic cost.</figcaption>
+      </figure>
+      <p>On the real hip exoskeleton, the deployed controller applied torque that closely matched the simulated teacher. Across three healthy participants, it reduced net metabolic rate by 6.9 ± 6.4% compared with walking with the device turned off.</p>
+      <figure class="figure">
+        <img src="../assets/portfolio/exo-sim/hardware-results.webp" width="1400" height="704" loading="lazy"
+             alt="Torque profiles from simulation and hardware across speeds, and net metabolic rate with the exoskeleton off and on">
+        <figcaption>Hardware validation: (b) torque from the simulated teacher and from the controller on the device, and (c) net metabolic rate with assistance off and on.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Discussion</h2>
+      <p>These results suggest that motion imitation in musculoskeletal simulation can produce useful exoskeleton assistance across joints, for both healthy and weakened gait, without long physical trials. The approach was effective where it was tested: the simulated controllers matched human-validated profiles, and the hardware controller lowered metabolic cost.</p>
+      <p>The evidence also has limits. The simulation used one reference subject, and the hardware test involved three healthy participants, so testing with people who have muscle weakness is the next step.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="pager-next" href="knee-exoskeleton.html">
+        <span>Next project</span>
+        Soft Impedance Learning for Knee Exoskeleton Control <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>© 2026 Itak Choi</p>
+    <p>Last updated December 2026</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

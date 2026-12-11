@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume · Itak Choi</title>
+  <meta name="description" content="Resume of Itak Choi: reinforcement learning, musculoskeletal simulation, and exoskeleton control.">
+  <meta name="theme-color" content="#FBFBFA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="resume-page">
+
+  <header class="site-nav">
+    <nav aria-label="Main">
+      <a href="index.html#top">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="resume.html" aria-current="page">Resume</a>
+    </nav>
+  </header>
+
+  <main class="wrap resume-main">
+    <div class="resume-tools">
+      <a class="back-link" href="index.html">← Back to portfolio</a>
+      <a class="button" href="Itak_Choi_Resume.pdf" download>
+        Download PDF
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+      </a>
+    </div>
+
+    <article class="resume-doc">
+
+      <header class="resume-header">
+        <h1>Itak Choi</h1>
+        <p class="resume-contact">
+          Pittsburgh, PA · <a href="mailto:itakc@cmu.edu">itakc@cmu.edu</a> ·
+          <a href="https://ichoi02.github.io/">ichoi02.github.io</a> ·
+          <a href="https://www.linkedin.com/in/itak-choi-b1aa3a225/">linkedin.com/in/itak-choi-b1aa3a225</a> ·
+          <a href="https://github.com/ichoi02">github.com/ichoi02</a>
+        </p>
+        <p class="resume-summary">M.S. student in Mechanical Engineering developing reinforcement learning controllers for wearable robots, from musculoskeletal simulation to hardware and human experiments.</p>
+      </header>
+
+      <section>
+        <h2>Skills</h2>
+        <dl class="resume-skills">
+          <div><dt>Robot learning</dt><dd>Reinforcement learning (SAC), imitation learning, policy distillation (DAgger), sim-to-real deployment</dd></div>
+          <div><dt>Simulation</dt><dd>Musculoskeletal simulation (Hyfydy, OpenSim), MuJoCo</dd></div>
+          <div><dt>Software</dt><dd>Python, PyTorch, TorchRL, Stable-Baselines3, ROS, MATLAB, Simulink, Fusion 360</dd></div>
+          <div><dt>Experimentation</dt><dd>Marker-based motion capture (Vicon Nexus), EMG, indirect calorimetry, force plates</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Carnegie Mellon University <span>M.S. in Mechanical Engineering · GPA 3.92/4.0</span></h3>
+            <p>2025 – 2027</p>
+          </div>
+          <p class="entry-note">Advisor: Professor Inseung Kang. Coursework: Introduction to Robot Learning, Modern Control Theory, Bio-inspired Robot Design and Experimentation, Robot Dynamics and Analysis.</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>University College London <span>B.Eng. in Mechanical Engineering · GPA 3.91/4.0</span></h3>
+            <p>2020 – 2023</p>
+          </div>
+          <p class="entry-note">Coursework: Dynamics and Control, Engineering Dynamics, Applied Software Engineering, Project Management.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Research Projects</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Exoskeleton Control Learned in Musculoskeletal Simulation <span>MetaMobility Lab, CMU</span></h3>
+            <p>Sep 2025 – Sep 2026</p>
+          </div>
+          <ul>
+            <li>Developed a framework that trains hip, knee, and ankle exoskeleton controllers in musculoskeletal simulation.</li>
+            <li>Trained a 90-muscle model with reinforcement learning to imitate human walking and running from 0.6 to 2.2 m/s.</li>
+            <li>Deployed a distilled hip controller on a real exoskeleton, reducing net metabolic rate by 6.9% in 3 participants.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Soft Impedance Learning for Knee Exoskeleton Control <span>MetaMobility Lab, CMU</span></h3>
+            <p>Feb 2026 – Present</p>
+          </div>
+          <ul>
+            <li>Developed a knee controller that blends flexion, transition, and extension impedance laws.</li>
+            <li>Trained the controller with reinforcement learning in simulation across varied terrains and walking speeds.</li>
+            <li>Reduced positive knee work by 29.1% and peak thigh muscle activity by 13.4% in uphill walking on hardware.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Cat-inspired Aerial Self-Righting Robot <span>Course project, CMU</span></h3>
+            <p>Jan 2026 – Sep 2026</p>
+          </div>
+          <ul>
+            <li>Developed the onboard software and learned controllers for a 1.86 kg robot with an actuated spine and tail.</li>
+            <li>Trained policies in MuJoCo and deployed them without hardware tuning, reaching feet-down within 1 m of free fall.</li>
+            <li>Showed that tail actuation raised the mean self-righting score from 0.69 to 0.80 across 72 drops (p = 0.002).</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Reduced-Order Model of a Flapping-Wing Mini Aerial Vehicle <span>Undergraduate research, UCL</span></h3>
+            <p>Sep 2022 – Jun 2023</p>
+          </div>
+          <ul>
+            <li>Derived a Lagrangian model of the flapping-wing drone's motion and simulated it to find optimal design parameters.</li>
+            <li>Earned a top-tier grade under the supervision of Professor Ali Abolfathi.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Head of Robotic Arm and Control <span>UCL Rover Team, London</span></h3>
+            <p>Jan 2022 – Sep 2023</p>
+          </div>
+          <ul>
+            <li>Led a sub-team building the robotic arm for a Mars rover in US and European rover competitions.</li>
+            <li>Engineered a custom 5-DoF arm with a 1 m reach that handled unknown payloads of up to 5 kg.</li>
+            <li>Developed a ROS inverse-kinematics controller for real-time joystick control in Cartesian space.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Aerial Equipment Mechanic <span>Korea Defense Intelligence Command, Gangwon-do</span></h3>
+            <p>Nov 2023 – May 2025</p>
+          </div>
+          <ul>
+            <li>Maintained aerial equipment for special forces during mandatory military service.</li>
+            <li>Completed Marine Corps Airborne School, including 6 parachute jumps.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Publications</h2>
+        <p class="pub"><strong>Choi, I.*</strong>, Park, I.*, Halilaj, E., &amp; Kang, I. (2026). Musculoskeletal Motion Imitation for Learning Joint-Agnostic Exoskeleton Control Policy in Impaired Gait. Under review at <em>IEEE Robotics and Automation Letters</em>. arXiv:2604.09431. *Equal contribution.</p>
+      </section>
+
+      <section>
+        <h2>Awards</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Fulbright Graduate Scholarship, Advanced STEM Fields <span>One of 23 grantees · $110,000 award</span></h3>
+            <p>2025</p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>© 2026 Itak Choi</p>
+    <p>Last updated December 2026</p>
+  </footer>
+</body>
+</html>

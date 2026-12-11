@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soft Impedance Learning for Knee Exoskeleton Control · Itak Choi</title>
+  <meta name="description" content="A knee exoskeleton controller trained in musculoskeletal simulation that blends impedance laws and reduces knee effort on ramps.">
+  <meta name="theme-color" content="#FBFBFA">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="site-nav">
+    <nav aria-label="Main">
+      <a href="../index.html#top">About</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main class="wrap article">
+    <a class="back-link" href="../index.html#projects">← All projects</a>
+
+    <header class="article-header">
+      <p class="project-meta"><span class="tag tag--blue">To be published soon</span></p>
+      <p class="project-status">Co-first author</p>
+      <h1>Soft Impedance Learning for Knee Exoskeleton Control</h1>
+      <p class="dek">A knee exoskeleton controller, trained in musculoskeletal simulation, that keeps helping as the terrain and walking speed change.</p>
+      <div class="link-row">
+        <a class="button" href="https://metamobilitylabcmu.github.io/Knee_exo_project_page/" target="_blank" rel="noopener">Project page <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <dl class="facts">
+      <div>
+        <dt>My role</dt>
+        <dd>Co-first author. I developed the control architecture, trained it with reinforcement learning in musculoskeletal simulation, and deployed it on the physical exoskeleton.</dd>
+      </div>
+      <div>
+        <dt>Team</dt>
+        <dd>Ilseung Park, Itak Choi, Rajiv Joshi, Jimin An, Yuexin Luo, Inseung Kang · MetaMobility Lab, CMU</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>Feb 2026 – present</dd>
+      </div>
+      <div>
+        <dt>Skills</dt>
+        <dd>
+          <ul class="chip-list">
+            <li>Reinforcement learning</li>
+            <li>Impedance control</li>
+            <li>Musculoskeletal simulation</li>
+            <li>EMG</li>
+            <li>Human experiments</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure class="figure figure--hero">
+      <img src="../assets/projects/knee-exo.jpg" width="1000" height="564"
+           alt="Walking outdoors on a sidewalk while wearing the knee exoskeleton">
+      <figcaption>Walking outdoors with the knee exoskeleton.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Introduction</h2>
+      <p>Climbing ramps and stairs places heavy demands on the knee, which makes everyday terrain harder for people with weak or painful knees. Knee exoskeletons can share that load, but most controllers are tuned for one task and lose their benefit when the terrain or walking speed changes.</p>
+      <p>Our objective was a single knee controller that stays effective across terrains and speeds without being retuned for each one.</p>
+      <figure class="figure">
+        <img src="../assets/portfolio/knee-exo/terrains.webp" width="1400" height="788" loading="lazy"
+             alt="Grid of simulation and real-world frames showing the exoskeleton on ramps, stairs, and level ground">
+        <figcaption>The controller in simulation and on hardware across ramps, stairs, and level walking.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Methods</h2>
+      <p>Instead of commanding torque directly, the controller blends three simple impedance laws, one each for flexion, transition, and extension, using Gaussian weights of the knee angle and speed. Reinforcement learning tuned this blend in musculoskeletal simulation, where human motion guided the policy across terrains and walking speeds.</p>
+      <p>The learned controller was then transferred to a physical knee exoskeleton, which estimates knee motion from wearable sensors and applies the blended torque at the knee.</p>
+      <div class="figure-pair">
+        <figure class="figure">
+          <img src="../assets/portfolio/knee-exo/framework.webp" width="1600" height="1134" loading="lazy"
+               alt="Framework diagram: reference motion and task rewards train a policy that sets the blend of impedance laws, deployed on the exoskeleton with onboard sensors">
+          <figcaption>Training in simulation and deployment on the exoskeleton.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="../assets/portfolio/knee-exo/ramp-sim.webp" width="630" height="481" loading="lazy"
+               alt="Simulated musculoskeletal model walking up a ramp with the knee exoskeleton">
+          <figcaption>The simulated model climbing a 15° ramp with the exoskeleton on.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <ul class="stats">
+        <li><span class="stat-value">−29.1%</span><span class="stat-label">positive knee work when walking uphill</span></li>
+        <li><span class="stat-value">−13.4%</span><span class="stat-label">peak front-thigh muscle activity uphill</span></li>
+        <li><span class="stat-value">−17.6%</span><span class="stat-label">front-thigh muscle activity just after foot contact downhill</span></li>
+      </ul>
+      <p>We tested the controller with participants walking uphill and downhill on a treadmill, comparing powered assistance with walking without the exoskeleton. Uphill, assistance reduced positive knee work by 29.1% and the peak activity of a front-thigh muscle by 13.4%.</p>
+      <p>Downhill, the same muscle was 17.6% less active shortly after the foot touched down. Negative knee work, the work the knee does to slow the body, showed no significant change (+2.4%).</p>
+      <div class="figure-pair">
+        <figure class="figure">
+          <img src="../assets/portfolio/knee-exo/uphill-knee.webp" width="900" height="550" loading="lazy"
+               alt="Knee moment over the gait cycle during uphill walking, without the exoskeleton and with assistance">
+          <figcaption>Knee moment during uphill walking.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="../assets/portfolio/knee-exo/uphill-muscle.webp" width="900" height="550" loading="lazy"
+               alt="Thigh muscle EMG over the gait cycle during uphill walking, without the exoskeleton and with assistance">
+          <figcaption>Front-thigh muscle activity during uphill walking.</figcaption>
+        </figure>
+      </div>
+      <p class="figure-note">Gray: without the exoskeleton. Blue: with assistance.</p>
+    </section>
+
+    <section>
+      <h2>Discussion</h2>
+      <p>The controller was effective on ramps: it reduced the work and muscle effort of the knee during the uphill walking it was tested on, using a structure simple enough to inspect. Downhill, the benefit was limited to muscle activity, so improving how the exoskeleton helps absorb energy during descent is a clear next step.</p>
+      <p>The measured results come from treadmill ramp tests. Measuring stairs and outdoor walking in the same way would test the controller's versatility further.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="pager-prev" href="exoskeleton-simulation.html">
+        <span>Previous project</span>
+        <span aria-hidden="true">←</span> Musculoskeletal Simulation for Learning Exoskeleton Control
+      </a>
+      <a class="pager-next" href="self-righting-robot.html">
+        <span>Next project</span>
+        Cat-inspired Aerial Self-Righting Robot <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>© 2026 Itak Choi</p>
+    <p>Last updated December 2026</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

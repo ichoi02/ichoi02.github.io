@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Itak Choi</title>
-  <meta name="description" content="Itak Choi is an M.S. student at Carnegie Mellon working on reinforcement learning for exoskeleton control.">
+  <meta name="description" content="Itak Choi develops reinforcement learning controllers for wearable robots, from musculoskeletal simulation to hardware and human experiments.">
   <meta name="theme-color" content="#FBFBFA">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,15 +16,16 @@
 
   <header class="site-nav">
     <nav aria-label="Main">
-      <a href="#top">Home</a>
+      <a href="#top">About</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="resume.html">Resume</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- Home: photos + about -->
+    <!-- About: photos + introduction -->
     <section id="top" class="wrap section section--intro">
       <h1 class="visually-hidden">Itak Choi</h1>
       <div class="intro">
@@ -52,8 +53,8 @@
         <div class="about reveal" style="--index: 1">
           <h2>About</h2>
           <p class="lead">
-            My name is Itak Choi. I am interested in assisting humans through AI and
-            robotics technology.
+            My name is Itak Choi. I develop learning-based controllers that help wearable
+            robots assist human movement.
           </p>
           <p>
             I'm a <a href="https://fulbrightscholars.org/">Fulbright</a> scholar and M.S. student in
@@ -65,14 +66,24 @@
           </p>
           <p>
             I train wearable robot controllers in simulation, deploy them on real devices, and
-            run human experiments. I have broad experience in robot learning, control, and
-            human biomechanics.
+            test them in human experiments. My work spans robot learning, control, and human
+            biomechanics.
           </p>
+          <div class="core-skills">
+            <h3>Core skills</h3>
+            <ul class="chip-list">
+              <li>Reinforcement learning</li>
+              <li>Musculoskeletal simulation</li>
+              <li>Sim-to-real deployment</li>
+              <li>Exoskeleton control</li>
+              <li>Human-subject experiments</li>
+              <li>PyTorch · MuJoCo · OpenSim</li>
+            </ul>
+          </div>
           <div class="actions">
-            <a class="button resume-toggle" href="Itak_Choi_Resume_Dec_2026.pdf" target="_blank" rel="noopener"
-               aria-controls="resume-panel">
+            <a class="button" href="resume.html">
               Resume
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <ul class="contact">
               <li><a href="mailto:itakc@cmu.edu">Email</a></li>
@@ -84,22 +95,6 @@
         </div>
 
       </div>
-
-      <div id="resume-panel" class="resume-panel" hidden>
-        <div class="resume-bar">
-          <span>Resume (PDF)</span>
-          <div class="resume-bar-actions">
-            <a class="resume-download" download>Download</a>
-            <button class="resume-close" type="button" aria-label="Close resume">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="resume-pages">
-          <img src="assets/resume/page-1.png" width="1700" height="2200" loading="lazy" alt="Resume of Itak Choi, page 1 of 2">
-          <img src="assets/resume/page-2.png" width="1700" height="2200" loading="lazy" alt="Resume of Itak Choi, page 2 of 2">
-        </div>
-      </div>
     </section>
 
     <div class="wrap"><hr class="rule"></div>
@@ -107,11 +102,15 @@
     <!-- Projects -->
     <section id="projects" class="wrap section">
       <h2 class="reveal">Projects</h2>
+      <p class="section-lede reveal">
+        Four projects in wearable robotics and robot learning. Select one to read why it
+        matters, how it was built, and how well it worked.
+      </p>
 
-      <ul class="projects" id="project-list" aria-label="Projects">
+      <ul class="projects" aria-label="Projects">
 
         <li class="reveal">
-          <a class="project" href="https://ichoi02.github.io/Imitation-Exo/" target="_blank" rel="noopener">
+          <a class="project" href="projects/exoskeleton-simulation.html">
             <div class="project-media">
               <img src="assets/projects/exo-sim.jpg" width="1000" height="640" loading="lazy"
                    alt="Hip exoskeleton trial on an instrumented treadmill, with the computer, battery, actuators, IMU and calorimetry mask labeled">
@@ -121,12 +120,14 @@
               <p class="project-status">First author, under review</p>
               <h3>Musculoskeletal Simulation for Learning Exoskeleton Control</h3>
               <p class="project-desc">Building exoskeleton controllers needs extensive data collection and experiments. We made a simulated model imitate human motion and trained exoskeleton controllers on top of it.</p>
+              <p class="project-skills">Reinforcement learning · Musculoskeletal simulation · Sim-to-real</p>
+              <p class="project-more">Read the full project <span aria-hidden="true">→</span></p>
             </div>
           </a>
         </li>
 
         <li class="reveal">
-          <a class="project" href="https://metamobilitylabcmu.github.io/Knee_exo_project_page/" target="_blank" rel="noopener">
+          <a class="project" href="projects/knee-exoskeleton.html">
             <div class="project-media">
               <img src="assets/projects/knee-exo.jpg" width="1000" height="564" loading="lazy"
                    alt="Walking outdoors wearing a knee exoskeleton">
@@ -136,12 +137,14 @@
               <p class="project-status">Co-first author</p>
               <h3>Soft Impedance Learning for Knee Exoskeleton Control</h3>
               <p class="project-desc">We trained a knee exoskeleton controller in musculoskeletal simulation that blends simple impedance laws for flexion, transition, and extension. On a real exoskeleton, it reduced positive knee work by 29.1% and peak thigh muscle activity by 13.4% when people walked uphill.</p>
+              <p class="project-skills">Reinforcement learning · Impedance control · Human experiments</p>
+              <p class="project-more">Read the full project <span aria-hidden="true">→</span></p>
             </div>
           </a>
         </li>
 
         <li class="reveal">
-          <a class="project" href="https://ichoi02.github.io/MeowMentum/" target="_blank" rel="noopener">
+          <a class="project" href="projects/self-righting-robot.html">
             <div class="project-media">
               <img src="assets/projects/cat-robot.jpg" width="1000" height="605" loading="lazy"
                    alt="Orange cat-shaped two-body robot twisting in mid-air during a fall">
@@ -151,29 +154,29 @@
               <p class="project-status">Co-first author, under review</p>
               <h3>Cat-inspired Aerial Self-Righting Robot</h3>
               <p class="project-desc">Spin-off paper from a course project! Inspired by cats, we built a robot that always lands feet-down from any roll angle in 0.6 seconds. I developed the robot's software and simulation-trained controller.</p>
+              <p class="project-skills">Reinforcement learning · MuJoCo · Embedded software</p>
+              <p class="project-more">Read the full project <span aria-hidden="true">→</span></p>
             </div>
           </a>
         </li>
 
         <li class="reveal">
-          <article class="project">
+          <a class="project" href="projects/mars-rover-arm.html">
             <div class="project-media">
               <img src="assets/projects/rover-arm.jpg" width="1000" height="562" loading="lazy"
                    alt="Robotic arm on a lab bench next to the joystick that drives it">
             </div>
             <div class="project-body">
+              <p class="project-status">Head of Robotic Arm and Control</p>
               <h3>Robotic Arm for Mars Rover</h3>
               <p class="project-desc">Led the design and control of a 5-DOF robot arm for a Mars rover competing in global competitions.</p>
+              <p class="project-skills">Mechanical design · ROS · Inverse kinematics · Team leadership</p>
+              <p class="project-more">Read the full project <span aria-hidden="true">→</span></p>
             </div>
-          </article>
+          </a>
         </li>
 
       </ul>
-
-      <button class="more-toggle" type="button" aria-controls="project-list" aria-expanded="false" hidden>
-        <span>View more</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
     </section>
 
     <div class="wrap"><hr class="rule"></div>
@@ -183,16 +186,20 @@
       <h2 class="reveal">Skills</h2>
       <dl class="skills reveal" style="--index: 1">
         <div class="skills-row">
-          <dt>Machine learning</dt>
-          <dd>Physics-based motion imitation, simulated musculoskeletal control, sim-to-real deployment</dd>
+          <dt>Robot learning</dt>
+          <dd>Reinforcement learning, physics-based motion imitation, policy distillation, sim-to-real deployment</dd>
+        </div>
+        <div class="skills-row">
+          <dt>Simulation</dt>
+          <dd>Simulated musculoskeletal control, Hyfydy, OpenSim, MuJoCo</dd>
         </div>
         <div class="skills-row">
           <dt>Software</dt>
-          <dd>PyTorch, TorchRL, Stable-Baselines3, MuJoCo, Hyfydy, OpenSim, MATLAB, Simulink, Fusion 360, Vicon Nexus</dd>
+          <dd>Python, PyTorch, TorchRL, Stable-Baselines3, ROS, MATLAB, Simulink, Fusion 360</dd>
         </div>
         <div class="skills-row">
           <dt>Experimentation</dt>
-          <dd>Marker-based motion capture, EMG and force plate measurement and processing</dd>
+          <dd>Marker-based motion capture (Vicon Nexus), EMG, indirect calorimetry, force plates</dd>
         </div>
       </dl>
     </section>

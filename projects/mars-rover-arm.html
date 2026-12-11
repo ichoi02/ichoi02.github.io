@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotic Arm for Mars Rover · Itak Choi</title>
+  <meta name="description" content="A custom 5-DoF robotic arm with ROS inverse-kinematics joystick control for the UCL Mars Rover Team.">
+  <meta name="theme-color" content="#FBFBFA">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="site-nav">
+    <nav aria-label="Main">
+      <a href="../index.html#top">About</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main class="wrap article">
+    <a class="back-link" href="../index.html#projects">← All projects</a>
+
+    <header class="article-header">
+      <p class="project-status">Head of Robotic Arm and Control, UCL Rover Team</p>
+      <h1>Robotic Arm for Mars Rover</h1>
+      <p class="dek">A five-degree-of-freedom arm and joystick control system for a student Mars rover.</p>
+    </header>
+
+    <dl class="facts">
+      <div>
+        <dt>My role</dt>
+        <dd>Head of Robotic Arm and Control. I led the arm sub-team, engineered the arm, and developed its control system.</dd>
+      </div>
+      <div>
+        <dt>Team</dt>
+        <dd>UCL Rover Team, University College London</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>Jan 2022 – Sep 2023</dd>
+      </div>
+      <div>
+        <dt>Skills</dt>
+        <dd>
+          <ul class="chip-list">
+            <li>Mechanical design</li>
+            <li>ROS</li>
+            <li>Inverse kinematics</li>
+            <li>Team leadership</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure class="figure figure--hero">
+      <img src="../assets/projects/rover-arm.jpg" width="1000" height="562"
+           alt="The robotic arm on a lab bench, with the joystick that controls it and a laptop beside it">
+      <figcaption>The arm on the bench with its joystick controller.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Introduction</h2>
+      <p>A planetary rover needs a capable arm to collect samples, operate tools, and handle unfamiliar objects far from human help. Student rover competitions test these tasks on Earth, and the UCL Rover Team competed in rover competitions in the US and Europe.</p>
+      <p>Our objective was an arm that could reach 1 m, handle unknown payloads of up to 5 kg, and be driven by one operator with a joystick.</p>
+    </section>
+
+    <section>
+      <h2>Design</h2>
+      <p>The team designed and built a custom five-degree-of-freedom arm to meet these targets. For control, a ROS system solves the arm's inverse kinematics in real time, so the operator moves the gripper in Cartesian coordinates with a joystick instead of driving each joint separately.</p>
+    </section>
+
+    <section>
+      <h2>Evaluation</h2>
+      <ul class="stats">
+        <li><span class="stat-value">5 DoF</span><span class="stat-label">custom arm designed and built by the sub-team</span></li>
+        <li><span class="stat-value">1 m</span><span class="stat-label">reach</span></li>
+        <li><span class="stat-value">5 kg</span><span class="stat-label">unknown payloads handled</span></li>
+      </ul>
+      <p>The finished arm met its design targets: it reached 1 m and manipulated unknown payloads of up to 5 kg. The Cartesian joystick interface let the operator place the gripper directly in real time.</p>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>Pairing a custom mechanical design with real-time inverse kinematics gave the rover an arm that was both strong and simple to operate. The project also gave me experience leading a sub-team from requirements through design, build, and integration.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="pager-prev" href="self-righting-robot.html">
+        <span>Previous project</span>
+        <span aria-hidden="true">←</span> Cat-inspired Aerial Self-Righting Robot
+      </a>
+    </nav>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>© 2026 Itak Choi</p>
+    <p>Last updated December 2026</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

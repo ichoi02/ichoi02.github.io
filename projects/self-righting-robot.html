@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat-inspired Aerial Self-Righting Robot · Itak Choi</title>
+  <meta name="description" content="MeowMentum, a robot that twists its spine and tail to land feet-down, with controllers trained in simulation and deployed zero-shot.">
+  <meta name="theme-color" content="#FBFBFA">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="site-nav">
+    <nav aria-label="Main">
+      <a href="../index.html#top">About</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main class="wrap article">
+    <a class="back-link" href="../index.html#projects">← All projects</a>
+
+    <header class="article-header">
+      <p class="project-meta"><span class="tag tag--blue">IEEE ICRA 2027</span></p>
+      <p class="project-status">Co-first author, under review</p>
+      <h1>Cat-inspired Aerial Self-Righting Robot</h1>
+      <p class="dek">MeowMentum, a falling robot that twists its spine and tail to land feet-down, the way a cat does.</p>
+      <div class="link-row">
+        <a class="button" href="https://ichoi02.github.io/MeowMentum/" target="_blank" rel="noopener">Project page <span aria-hidden="true">↗</span></a>
+        <a class="button button--ghost" href="https://youtu.be/zh_afIG5tD8" target="_blank" rel="noopener">Video <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <dl class="facts">
+      <div>
+        <dt>My role</dt>
+        <dd>Co-first author. I developed the robot's onboard software and its simulation-trained controllers.</dd>
+      </div>
+      <div>
+        <dt>Team</dt>
+        <dd>Course project team, Carnegie Mellon University (author list withheld during review)</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>Jan 2026 – Sep 2026</dd>
+      </div>
+      <div>
+        <dt>Skills</dt>
+        <dd>
+          <ul class="chip-list">
+            <li>Reinforcement learning</li>
+            <li>Policy distillation</li>
+            <li>MuJoCo</li>
+            <li>Embedded software</li>
+            <li>Hardware testing</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure class="figure figure--hero">
+      <img src="../assets/projects/cat-robot.jpg" width="1000" height="605"
+           alt="The orange cat-shaped robot twisting in mid-air during a drop test">
+      <figcaption>MeowMentum twisting in mid-air during a drop test.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Introduction</h2>
+      <p>Robots that work in rough, unstructured places will sometimes fall, and a robot that lands upright can keep working instead of waiting for help. Cats solve this problem in mid-air by twisting their spine and swinging their tail.</p>
+      <p>Our objective was to build a self-righting robot and test whether an actuated tail improves self-righting enough to justify its extra mass and complexity.</p>
+    </section>
+
+    <section>
+      <h2>Design</h2>
+      <p>MeowMentum is a 1.86 kg robot with a two-degree-of-freedom spine and a one-degree-of-freedom tail. A Raspberry Pi runs the control policy, two Teensy boards run the motor loops, and an IMU and joint encoders provide feedback.</p>
+      <div class="figure-pair">
+        <figure class="figure">
+          <img src="../assets/portfolio/cat-robot/robot.webp" width="1050" height="699" loading="lazy"
+               alt="The robot's two body halves, spine joints, electronics, and tail on a dark background with a 10 cm scale bar">
+          <figcaption>The hardware: two body halves joined by an actuated spine, with a tail at the rear.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="../assets/portfolio/cat-robot/joints.webp" width="760" height="500" loading="lazy"
+               alt="CAD drawing labeling the tail joint, the pitch joint, and the two coupled roll joints">
+          <figcaption>The actuated joints: tail, spine pitch, and coupled spine roll.</figcaption>
+        </figure>
+      </div>
+      <p>The controller was trained in MuJoCo with randomized physics and release angles. A teacher policy that sees the full simulator state learned with Soft Actor-Critic. A student policy that uses only onboard sensors then learned from the teacher through DAgger, and it ran on the robot at 50 Hz with no tuning on hardware.</p>
+      <div class="figure-pair">
+        <figure class="figure">
+          <img src="../assets/portfolio/cat-robot/sim.webp" width="400" height="200" loading="lazy"
+               alt="Simplified simulation model of the robot in MuJoCo">
+          <figcaption>The robot in simulation.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="../assets/portfolio/cat-robot/hardware.webp" width="400" height="200" loading="lazy"
+               alt="The physical robot on a dark background">
+          <figcaption>The same robot on hardware.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Evaluation</h2>
+      <ul class="stats">
+        <li><span class="stat-value">0.80 vs 0.69</span><span class="stat-label">mean self-righting score with and without the tail, over 72 drops</span></li>
+        <li><span class="stat-value">1 m</span><span class="stat-label">of free fall to reach a feet-down orientation</span></li>
+        <li><span class="stat-value">1.86 kg</span><span class="stat-label">robot with an actuated spine and tail, controlled at 50 Hz onboard</span></li>
+      </ul>
+      <p>We dropped the robot with and without its tail from a range of roll and pitch angles and scored how well it righted itself. It reached a feet-down orientation within 1 m of free fall from a range of starting orientations.</p>
+      <p>Across 72 drops, the tail raised the mean self-righting score from 0.69 to 0.80 (p = 0.002). The largest gain came from roll releases, where the score rose from 0.63 to 0.81. For pitch releases, the difference was not statistically significant.</p>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>The project met its objective: an actuated tail helps a falling robot right itself, and its value depends on how the fall starts, mattering most when the robot is rolled. Because the controllers transferred from simulation without tuning, we could compare the two designs with many real drops instead of retuning each one.</p>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="pager-prev" href="knee-exoskeleton.html">
+        <span>Previous project</span>
+        <span aria-hidden="true">←</span> Soft Impedance Learning for Knee Exoskeleton Control
+      </a>
+      <a class="pager-next" href="mars-rover-arm.html">
+        <span>Next project</span>
+        Robotic Arm for Mars Rover <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>© 2026 Itak Choi</p>
+    <p>Last updated December 2026</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
